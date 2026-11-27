@@ -318,15 +318,14 @@ def pdf(nombre, partidos):
     c.save(); print(nombre, len(partidos), "partidos", c.getPageNumber() - 1, "páginas")
 
 if __name__ == "__main__":
-    # Cuartos 14/11: equipos resueltos (ranking final de zonas, criterio Winner).
+    # Semis 28/11 (los cuartos del 14/11 se generaron igual, con sus cruces).
     PLAYOFF = True
-    CRUCES = {"m25": ("e1", "e16"), "m27": ("e13", "e8"), "m28": ("e5", "e12"), "m26": ("e9", "e6"),
-              "m29": ("e14", "e7"), "m31": ("e2", "e3"), "m32": ("e10", "e4"), "m30": ("e15", "e11")}
+    CRUCES = {"m35": ("e14", "e11"), "m36": ("e2", "e4"), "m34": ("e13", "e5"), "m33": ("e1", "e6")}
     NOM = {c["partidoId"]: c["nombre"] for c in datos.get("cruces", [])}
-    orden = ["m25", "m27", "m28", "m26", "m29", "m31", "m32", "m30"]   # Oro 1-4, Plata 1-4
+    orden = ["m35", "m36", "m34", "m33"]   # por horario: Plata 14 hs (c2, c3), Oro 15 y 16 hs
     P = {p["id"]: p for p in datos["pa"]}
     lista = []
     for m in orden:
         p = dict(P[m]); p["local"], p["visitante"] = CRUCES[m]; p["cruce"] = NOM.get(m, p["fase"]); p.pop("zona", None)
         lista.append(p)
-    pdf("Planillas_Cuartos_14-11.pdf", lista)
+    pdf("Planillas_Semis_28-11.pdf", lista)
