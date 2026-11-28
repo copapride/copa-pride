@@ -74,10 +74,10 @@ var FIXTURE = [
   ["m34", "2026-11-28", "15:00", "Cancha 2", "Semi Oro 2 · Panteras FC vs Dogos F5"],
   ["m35", "2026-11-28", "14:00", "Cancha 2", "Semi Plata 1 · Fenix vs Huemules"],
   ["m36", "2026-11-28", "14:00", "Cancha 3", "Semi Plata 2 · Panteras KFC vs Cruzados"],
-  ["m37", "2026-12-12", "15:00", "Cancha 1", "3er puesto Oro · (m37)"],
-  ["m38", "2026-12-12", "15:00", "Cancha 2", "3er puesto Plata · (m38)"],
-  ["m39", "2026-12-12", "17:00", "Cancha 1", "Final Oro · (m39)"],
-  ["m40", "2026-12-12", "17:00", "Cancha 2", "Final Plata · (m40)"]
+  ["m37", "2026-12-12", "14:00", "Cancha a definir", "3er puesto Oro · Crisol vs Dogos F5"],
+  ["m38", "2026-12-12", "14:00", "Cancha a definir", "3er puesto Plata · Huemules vs Panteras KFC"],
+  ["m39", "2026-12-12", "16:00", "Cancha 3", "Final Oro · Aguará Guazú vs Panteras FC"],
+  ["m40", "2026-12-12", "15:00", "Cancha 2", "Final Plata · Fenix vs Cruzados"]
 ];
 
 
