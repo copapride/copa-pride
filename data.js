@@ -722,7 +722,7 @@ window.LIGA_DATA = {
     { id: "m36", fase: "Semifinal Plata", fecha: "2026-11-28", hora: "14:00", cancha: "Cancha 3",
       local: "G:PC3", visitante: "G:PC4", manual: true, golesLocal: 1, golesVisitante: 2,   // planilla en papel (28/11)
       veedor: "Julio", veedorEq: "e6",
-      mvp: "",
+      mvp: "p327",
       goles: [{ j: "p118", e: "e2" }, { j: "p327", e: "e4" }, { j: "p332", e: "e4" }],
       tarjetas: [{ j: "p8", e: "e2", t: "A" }] },
     { id: "m37", fase: "3er puesto Oro", fecha: "2026-12-12", hora: "14:00", cancha: "",
