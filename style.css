@@ -890,3 +890,4 @@ html{scrollbar-width:thin;scrollbar-color:#3a352e #0b0a09}
 }
 @media (max-width:560px){.titulo-sec{flex-wrap:wrap;row-gap:.4rem}.tit-fecha{white-space:normal}}
 .rk .zona{max-width:780px}
+.fe .gl{margin-left:auto}
