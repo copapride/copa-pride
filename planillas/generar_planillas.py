@@ -28,7 +28,7 @@ NO_HABILITADOS = {
     "p113",                # Crisol: Mariano Buera
     "p121",                # Panteras KFC: Rodrigo Juan
     "p21", "p23",          # Dogos: Miguel Daolio, Nicolás Crusco
-    "p325", "p328",        # Cruzados: Milton Rivas, Alberto Ozuna
+    "p325",                # Cruzados: Milton Rivas (Alberto Ozuna habilitado: jugó cuartos y semis, confirmado por Fer 10/12)
     "p300", "p344",        # FGR: Luis Guantay, Brian Oliva
 }
 # Suspendidos (salen en la planilla tachados, con la leyenda). Sale de "suspendidos" en data.js.
@@ -318,14 +318,14 @@ def pdf(nombre, partidos):
     c.save(); print(nombre, len(partidos), "partidos", c.getPageNumber() - 1, "páginas")
 
 if __name__ == "__main__":
-    # Semis 28/11 (los cuartos del 14/11 se generaron igual, con sus cruces).
+    # Finales y 3er puesto 12/12 (cuartos y semis se generaron igual, con sus cruces).
     PLAYOFF = True
-    CRUCES = {"m35": ("e14", "e11"), "m36": ("e2", "e4"), "m34": ("e13", "e5"), "m33": ("e1", "e6")}
-    NOM = {c["partidoId"]: c["nombre"] for c in datos.get("cruces", [])}
-    orden = ["m35", "m36", "m34", "m33"]   # por horario: Plata 14 hs (c2, c3), Oro 15 y 16 hs
+    CRUCES = {"m37": ("e6", "e5"), "m38": ("e11", "e2"), "m40": ("e14", "e4"), "m39": ("e1", "e13")}
+    NOM = {"m37": "3er puesto Oro", "m38": "3er puesto Plata", "m40": "Final Plata", "m39": "Final Oro"}
+    orden = ["m37", "m38", "m40", "m39"]   # por horario: 3er puesto 14 hs, Final Plata 15 hs, Final Oro 16 hs
     P = {p["id"]: p for p in datos["pa"]}
     lista = []
     for m in orden:
-        p = dict(P[m]); p["local"], p["visitante"] = CRUCES[m]; p["cruce"] = NOM.get(m, p["fase"]); p.pop("zona", None)
+        p = dict(P[m]); p["local"], p["visitante"] = CRUCES[m]; p["cruce"] = NOM[m]; p.pop("zona", None)
         lista.append(p)
-    pdf("Planillas_Semis_28-11.pdf", lista)
+    pdf("Planillas_Finales_12-12.pdf", lista)
