@@ -739,8 +739,11 @@ window.LIGA_DATA = {
       local: "G:OS1", visitante: "G:OS2", golesLocal: null, golesVisitante: null,
       goles: [], tarjetas: [] },
     { id: "m40", fase: "Final Plata", fecha: "2026-12-12", hora: "15:00", cancha: "Cancha 2",
-      local: "G:PS1", visitante: "G:PS2", golesLocal: null, golesVisitante: null,
-      goles: [], tarjetas: [] }
+      local: "G:PS1", visitante: "G:PS2", manual: true, golesLocal: 4, golesVisitante: 5,   // planilla 12/12
+      veedor: "Gustavo", veedorEq: "e1", mvp: "p69",
+      goles: [{ j: "p67", e: "e14" }, { j: "p67", e: "e14" }, { j: "p67", e: "e14" }, { j: "p210", e: "e14" },
+        { j: "p321", e: "e4" }, { j: "p322", e: "e4" }, { j: "p326", e: "e4" }, { j: "p331", e: "e4" }, { j: "p320", e: "e4" }],
+      tarjetas: [{ j: "p67", e: "e14", t: "A" }, { j: "p328", e: "e4", t: "A" }] }
   ],
 
   // ---------------------------------------------------------------
