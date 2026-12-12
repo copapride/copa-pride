@@ -736,8 +736,11 @@ window.LIGA_DATA = {
       goles: [{ j: "p51", e: "e11" }, { j: "p51", e: "e11" }, { j: "p108", e: "e11" }, { j: "p108", e: "e11" }, { j: "p117", e: "e2" }],
       tarjetas: [] },
     { id: "m39", fase: "Final Oro", fecha: "2026-12-12", hora: "16:00", cancha: "Cancha 3",
-      local: "G:OS1", visitante: "G:OS2", golesLocal: null, golesVisitante: null,
-      goles: [], tarjetas: [] },
+      local: "G:OS1", visitante: "G:OS2", manual: true, golesLocal: 5, golesVisitante: 2,   // planilla 12/12
+      veedor: "Iván Sánchez", veedorEq: "e7", mvp: "p2",
+      goles: [{ j: "p2", e: "e1" }, { j: "p2", e: "e1" }, { j: "p4", e: "e1" }, { j: "p202", e: "e1" }, { j: "p203", e: "e1" },
+        { j: "p64", e: "e13" }, { j: "p144", e: "e13" }],
+      tarjetas: [{ j: "p200", e: "e1", t: "A" }, { j: "p65", e: "e13", t: "A" }, { j: "p145", e: "e13", t: "A" }] },
     { id: "m40", fase: "Final Plata", fecha: "2026-12-12", hora: "15:00", cancha: "Cancha 2",
       local: "G:PS1", visitante: "G:PS2", manual: true, golesLocal: 4, golesVisitante: 5,   // planilla 12/12
       veedor: "Gustavo", veedorEq: "e1", mvp: "p69",
