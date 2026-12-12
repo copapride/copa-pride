@@ -726,7 +726,7 @@ window.LIGA_DATA = {
       goles: [{ j: "p118", e: "e2" }, { j: "p327", e: "e4" }, { j: "p332", e: "e4" }],
       tarjetas: [{ j: "p8", e: "e2", t: "A" }] },
     { id: "m37", fase: "3er puesto Oro", fecha: "2026-12-12", hora: "14:00", cancha: "",
-      local: "P:OS1", visitante: "P:OS2", manual: true, golesLocal: 2, golesVisitante: 2,   // planilla 12/12 (penales pendientes)
+      local: "P:OS1", visitante: "P:OS2", manual: true, golesLocal: 2, golesVisitante: 2, penales: { local: 4, visitante: 3 },   // planilla 12/12
       veedor: "Trilles", veedorEq: "e7", mvp: "p24",
       goles: [{ j: "p30", e: "e6" }, { j: "p114", e: "e6" }, { j: "p24", e: "e5" }, { j: "p99", e: "e5" }],
       tarjetas: [] },
