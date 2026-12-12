@@ -762,6 +762,7 @@ window.LIGA_DATA = {
   // ---------------------------------------------------------------
   veedores: [],
 
+  vallaSorteo: "e11",   // valla 2026: empate en 2,00 (Panteras FC, Dogos, Huemules, Impulse), sorteo 12/12 → Huemules
   suspendidos: [],   // Acevedo (Apex) cumplió su fecha en cuartos 14/11
 
   // ---------------------------------------------------------------

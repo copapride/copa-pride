@@ -283,7 +283,7 @@
     });
     return Object.keys(gr).filter((id) => !(equipo(id) && equipo(id).abandono))
       .map((id) => ({ id, gr: gr[id], pj: pj[id], prom: gr[id] / pj[id], dist: distancia(id) }))
-      .sort((a, b) => a.gr * b.pj - b.gr * a.pj || b.dist - a.dist || a.gr - b.gr ||
+      .sort((a, b) => a.gr * b.pj - b.gr * a.pj || (b.id === D.vallaSorteo) - (a.id === D.vallaSorteo) || b.dist - a.dist || a.gr - b.gr ||
         (equipo(a.id)?.nombre || "").localeCompare(equipo(b.id)?.nombre || "", "es"));
   }
   /* Arquero titular del equipo (el que más partidos ataja): se marca con arquero: true en data.js. */
@@ -942,11 +942,11 @@
       cuerpo = lista.length ? podio + (resto ? `<ol class="rank barras">${resto}</ol>` : "") : vacio("Todavía no hay goles cargados.");
       nota = (D.estadisticasSoloZona ? "Cuenta solo la fase de zonas" : "Cuenta todo el torneo (zonas, cuartos, semis, final y 3er puesto)") + ". Los goles de las definiciones por penales no suman. Si empatan en goles, va primero el que jugó menos partidos; si siguen iguales, comparten el puesto.";
     } else if (tab === "valla") {
-      const vr = rankear(valla(), (x) => x.prom.toFixed(6) + "|" + x.dist + "|" + x.gr).filter((x) => x.rank <= 10);
+      const vr = rankear(valla(), (x) => x.prom.toFixed(6) + "|" + (x.id === D.vallaSorteo ? "S" : "") + "|" + x.dist + "|" + x.gr).filter((x) => x.rank <= 10);
       const peor = vr.reduce((m, x) => Math.max(m, x.prom), 0) || 1;
       cuerpo = vr.length ? `<ol class="rank barras valla-l">${vr.map((x) => { const e = equipo(x.id);
         return `<li><span class="rk">${x.rank}</span><div class="li-main"><span>${arqueroDe(x.id)}</span><small>${eqLink(e)}</small></div>${barra((1 - x.prom / (peor * 1.2)) * 100)}<div class="vl-n"><b>${promTxt(x.prom)}</b><small>${x.gr} GR · ${x.pj} PJ</small></div></li>`; }).join("")}</ol>` : vacio("Sin datos todavía.");
-      nota = "Promedio = goles recibidos por el equipo ÷ partidos jugados; gana el más bajo y el premio es para el arquero titular del equipo (el que más partidos atajó). Cuenta todo el torneo. No cuentan los penales de definición ni los partidos por W.O., y los equipos que abandonan no figuran. Si empatan, va primero el que llegó más lejos y después el que recibió menos goles en total.";
+      nota = "Promedio = goles recibidos por el equipo ÷ partidos jugados; gana el más bajo y el premio es para el arquero titular del equipo (el que más partidos atajó). Cuenta todo el torneo. No cuentan los penales de definición ni los partidos por W.O., y los equipos que abandonan no figuran. Si empatan, va primero el que llegó más lejos y después el que recibió menos goles en total." + (D.vallaSorteo ? " Copa 2026: Panteras FC, Dogos F5, Huemules e Impulse empataron en 2,00 y la organización lo definió por sorteo: ganó " + esc((equipo(D.vallaSorteo) || {}).nombre || "") + "." : "");
     } else if (tab === "fairplay") {
       const fp = rankear(fairPlay().filter((x) => equipo(x.id)), (x) => x.pts);
       cuerpo = fp.length ? `<ol class="rank fp-l">${fp.map((x) => { const e = equipo(x.id);
