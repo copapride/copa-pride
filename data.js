@@ -129,7 +129,7 @@ window.LIGA_DATA = {
     { id: "p37", nombre: "Enzo Ponce", equipo: "e8", foto: "" },
     { id: "p38", nombre: "Alfredo Jose Rivera Viloria", equipo: "e8", foto: "" },
     { id: "p39", nombre: "Nicolas Cortez", equipo: "e8", foto: "" },
-    { id: "p40", nombre: "Gabriel Eduardo Baez", equipo: "e8", foto: "" },
+    { id: "p40", nombre: "Gabriel Eduardo Baez", equipo: "e8", arquero: true, foto: "" },
     { id: "p41", nombre: "Franco Bruno Di Benedetto", equipo: "e9", foto: "", arquero: true },
     { id: "p42", nombre: "Matías Hernán Saavedra", equipo: "e9", foto: "" },
     { id: "p43", nombre: "Josias Leonel Sotelo", equipo: "e9", foto: "" },
